@@ -1,73 +1,72 @@
-# React + TypeScript + Vite
+# Nur Academy (`school-proj`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing page for **Nur Academy**, an online language school offering courses in Chinese (from zero to HSK levels), Korean, and English.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework:** React 19 + TypeScript
+- **Build Tool:** Vite 8 (`@vitejs/plugin-react`)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
+- **UI & Icons:** Radix UI (`@radix-ui/react-dialog`, `@radix-ui/react-select`, `@radix-ui/react-checkbox`), `lucide-react`, `framer-motion`
+- **State & Forms:** Zustand, React Hook Form, Zod (`@hookform/resolvers`)
+- **Routing:** `react-router-dom` (installed; currently renders `HomePage` directly from `src/App.tsx`)
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the ESLint configuration
+- Node.js & npm
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Installation
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server with HMR |
+| `npm run build` | Type-check with `tsc -b` and build production assets via Vite |
+| `npm run lint` | Run ESLint across the repository |
+| `npm run preview` | Preview the production build locally |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project Structure
+
+The codebase follows a Feature-Sliced Design (FSD) layout under `src/` with the `@/*` path alias mapped to `./src/*` (configured in `vite.config.ts` and `tsconfig.app.json`):
+
+```text
+src/
+├── app/
+│   └── styles/             # Tailwind CSS v4 entry and theme variables
+├── pages/
+│   └── home/               # HomePage composition
+├── widgets/
+│   ├── about/              # About section (template/WIP)
+│   ├── consultation-modal/ # Modal wrapper for the consultation form
+│   ├── cta/                # Final call-to-action section (WIP)
+│   ├── faq/                # FAQ accordion section (template/WIP)
+│   ├── footer/             # Site footer with navigation and contact info
+│   ├── formats/            # Course formats & pricing cards (WIP)
+│   ├── header/             # Sticky top navigation bar and consultation trigger
+│   ├── hero/               # Main hero banner, CTAs, and stats strip
+│   ├── lead-magnets/       # Lead magnet section (WIP)
+│   ├── product-details/    # Platform features section (template/WIP)
+│   ├── social-proof/       # Social proof section (WIP)
+│   ├── testimonials/       # Student reviews section (template/WIP)
+│   └── usp/                # Unique selling proposition section (WIP)
+├── features/
+│   └── consultation-form/  # Zustand modal store + Zod-validated request form
+├── shared/
+│   ├── lib/                # Classname helper (`cn`)
+│   └── ui/                 # Reusable primitives (Button, Container, Modal, Section)
+├── App.tsx
+└── main.tsx
 ```
+
+## Current Status
+
+- `src/pages/home/HomePage.tsx` currently renders `Header`, `Hero`, `ConsultationModal`, and `Footer`.
+- Additional sections (`Formats`, `Usp`, `LeadMagnets`, `SocialProof`, `ProductDetails`, `Testimonials`, `FAQ`, `CallToAction`) are imported in `HomePage.tsx` and commented out while transitioning from earlier English template content to the Russian Nur Academy design.
+- `ConsultationForm` (`src/features/consultation-form/ui/ConsultationForm.tsx`) validates input with Zod and currently uses a mocked async submission (`setTimeout` + `alert`).
